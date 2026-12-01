@@ -107,8 +107,8 @@ if submitted:
     factors = cs.explain(bundle, data)
 
     st.header("1. Model score")
-    st.metric("Calibrated model score", f"{score:.1%}", f"{score_band} band",
-              delta_color="off")
+    st.metric("Calibrated model score", f"{score:.1%}")
+    st.write(f"**Score band: {score_band}**")
     st.caption("Research bands. The score reflects patterns in one US survey. "
                "A lower band does NOT rule out heart disease or future risk.")
     missing_names = [cs.LABELS[k] for k, v in data.items() if cs.missing(v)]
@@ -122,13 +122,11 @@ if submitted:
         results = []
         for name, item in bundle["conditions"].items():
             p = float(item["model"].predict_proba(row)[0, 1])
-            results.append({"Reported condition": name, "Model score": f"{p:.1%}",
-                            "Research cut-off": f"{item['cut']:.1%}",
-                            "At or above cut-off": "Yes" if p >= item["cut"] else "No"})
+            results.append({"Reported condition": name, "Model score": f"{p:.1%}"})
         st.dataframe(pd.DataFrame(results), hide_index=True)
         st.caption("Each score comes from a separate model. It shows similarity to people "
                    "who already reported that condition. It does not show which condition "
-                   "you have or will get. 'No' does not rule it out. These scores need not "
+                   "you have or will get. These results are experimental. These scores need not "
                    "add up to the main score.")
 
     st.header("2. Warning signs (checked even for a lower score)")
