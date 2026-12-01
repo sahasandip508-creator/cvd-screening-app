@@ -5,6 +5,11 @@ import streamlit as st
 import cvd_support as cs
 
 st.set_page_config(page_title="CVD Model Score", page_icon="❤️")
+import os
+try:
+    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
 
 
 @st.cache_resource
